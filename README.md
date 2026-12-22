@@ -415,4 +415,4 @@ Este projeto está licenciado sob a licença MIT.
 
 Para questões ou suporte:
 
-- 📧 Email: [mario@marioamorim.com]
+- 📧 Email: [geral@marioamorim.com](mailto:geral@marioamorim.com)
