@@ -1,4 +1,18 @@
-# PorPerto 🏘️
+# PorPerto · Pedidos de ajuda na comunidade
+
+## Como funciona uma candidatura
+
+O [serviço de candidaturas](backend/src/applications/applications.service.ts) concentra as regras de negócio. Segue o método `apply` desde a consulta do pedido até à gravação com Prisma, à invalidação da cache e às notificações.
+
+| Cenário para testar com dados fictícios | Comportamento esperado |
+| --- | --- |
+| O autor tenta candidatar-se ao próprio pedido | Recusar a candidatura |
+| A mesma pessoa volta a candidatar-se | Impedir duplicação |
+| Um pedido deixa de estar disponível | Recusar a nova candidatura |
+
+Para estudar a implementação, começa por comparar as condições de `apply` e `accept`. Consulta também as [dependências do backend](backend/package.json). Os cenários acima descrevem regras do código e não constituem resultados de testes em produção.
+
+## Contexto
 
 Uma plataforma hiperlocal para Mozelos, Santa Maria da Feira, que conecta pessoas que precisam de ajuda com pequenas tarefas a voluntários/freelancers locais.
 
@@ -130,7 +144,7 @@ Uma plataforma hiperlocal para Mozelos, Santa Maria da Feira, que conecta pessoa
 ### 2. Clonar Repositório
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/marioamorim85/PorPerto.git
 cd PorPerto
 ```
 
@@ -395,16 +409,10 @@ docker-compose up -d
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a licença MIT - vê o ficheiro `LICENSE` para mais detalhes.
+Este projeto está licenciado sob a licença MIT.
 
 ## 📞 Suporte
 
 Para questões ou suporte:
 
 - 📧 Email: [mario@marioamorim.com]
-
----
-
-**✅ PorPerto - 100% Funcional** - Pronta para a comunidade de Mozelos! 🎉
-
-_Construída com ❤️ para conectar a comunidade local_
